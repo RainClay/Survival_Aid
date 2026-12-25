@@ -22,7 +22,8 @@
     "NetherPortalBlockMixin",
     "BlockDisplayEntityAccessor",
     "EntityPlayerMPFakeMixin",
-    "HopperBlockEntityMixin"
+    "HopperBlockEntityMixin",
+    "ShulkerBulletEffectMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -21,6 +21,7 @@ import com.survivalaid.features.NetherPortalBlockCollisionRule;
 import com.survivalaid.features.NoCrammingEntitiesRule;
 import com.survivalaid.features.NoEndermanGriefingRule;
 import com.survivalaid.features.NoItemDespawnRule;
+import com.survivalaid.features.NoShulkerBulletEffectRule;
 import com.survivalaid.features.PreventToolBreakRule;
 import com.survivalaid.features.PreventToolBreakThresholdRule;
 import com.survivalaid.features.StackingOptimizedEntitiesRule;
@@ -67,6 +68,7 @@ public final class SurvivalAidSettings {
         settingsManager.parseSettingsClass(LowHealthGlowThresholdRule.class);
         settingsManager.parseSettingsClass(NoCrammingEntitiesRule.class);
         settingsManager.parseSettingsClass(NoEndermanGriefingRule.class);
+        settingsManager.parseSettingsClass(NoShulkerBulletEffectRule.class);
         settingsManager.parseSettingsClass(InstantItemPickupRule.class);
         settingsManager.parseSettingsClass(ItemPickupFilterRule.class);
         settingsManager.parseSettingsClass(NoItemDespawnRule.class);

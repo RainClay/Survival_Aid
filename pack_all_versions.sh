@@ -9,7 +9,7 @@
 # list is generated from the names actually packed, so it can never drift.
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
-VERSIONS="1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2"
+VERSIONS="1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2 26.3"
 
 OUT="$DIR/SurvivalAid-all-versions.jar"
 STAGE="$DIR/.pack_stage"

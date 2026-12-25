@@ -22,7 +22,7 @@ jobs:
             versions: "1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11"
           - name: mojang
             java: 25
-            versions: "26.1.2 26.2"
+            versions: "26.1.2 26.2 26.3"
     steps:
       - uses: actions/checkout@v4
 
@@ -80,7 +80,7 @@ jobs:
           # Jar names embed mod_version (e.g. survival_aid-1.21.11-1.0.3+1.21.11.jar),
           # so glob for them instead of hardcoding a name per version --
           # otherwise every version bump silently breaks this step.
-          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2; do
+          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2 26.3; do
             src=$(find artifacts -path "*/$v/build/libs/*.jar" ! -name '*-sources.jar' | head -1)
             if [ -z "$src" ]; then
               echo "!! missing jar for $v"; exit 1
@@ -103,7 +103,7 @@ jobs:
           set -e
           mkdir -p dist
           cp SurvivalAid-all-versions.jar dist/
-          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2; do
+          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.10 1.21.11 26.1.2 26.2 26.3; do
             cp "$v"/build/libs/*.jar dist/
           done
           # drop sources jars from dist

@@ -1,0 +1,59 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+    maven { url 'https://masa.dy.fi/maven' }
+}
+
+loom {
+    mods {
+        "survival_aid" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "carpet:fabric-carpet:${project.carpet_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "minecraft_version": project.minecraft_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = project.java_version.toInteger()
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.toVersion(project.java_version.toInteger())
+    targetCompatibility = JavaVersion.toVersion(project.java_version.toInteger())
+}
+
+jar {
+    from("${rootProject.projectDir}/LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+// 26.3 的 MC 依赖里带着 org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0 —— 这是
+// Mojang 自己重发的 LWJGL 构建，只存在于 libraries.minecraft.net，Maven Central
+// 没有；而 loom 把它对 repositories 的覆盖写死在 Central，加仓库声明不生效
+// （试过 repositories {} / dependencyResolutionManagement / afterEvaluate 三种）。
+// 编译期用不到 LWJGL 图形库，直接在类路径上排除，避免解析失败。
+configurations.configureEach {
+    exclude group: 'org.lwjgl', module: 'lwjgl-freetype'
+}
